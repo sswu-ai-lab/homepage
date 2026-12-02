@@ -587,6 +587,60 @@
     }
 
 
+
+    /* Member: role-based groups (current members only) */
+    #member .member-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px 20px;
+      margin-top: 30px;
+    }
+    #member .member-group { min-width: 0; display: flex; flex-direction: column; }
+    #member .member-group--undergrad { margin-top: 34px; }
+    #member .member-group-title {
+      display: flex; align-items: center; gap: 12px;
+      margin: 0 0 14px; font-size: 1.05rem; font-weight: 700;
+      color: #a8c4d6; line-height: 1.4;
+    }
+    #member .member-group-title::after {
+      content: ""; flex: 1; min-width: 12px; height: 1px;
+      background: currentColor; opacity: .22;
+    }
+    #member .member-group--faculty .member-group-title { color: var(--primary); }
+    #member .member-group--combined .member-group-title { color: var(--accent); }
+    #member .member-group .people { flex: 1; grid-template-columns: minmax(0, 1fr); }
+    #member .member-group .person { min-width: 0; padding: 20px; }
+    #member .member-group .person > div { margin-left: 0 !important; min-width: 0; }
+    #member .member-group .person > div > div { min-width: 0; }
+    #member .member-group .person img {
+      width: clamp(76px, 7vw, 110px); height: auto; aspect-ratio: 11 / 14;
+      flex: 0 0 auto;
+    }
+    #member .member-group .person h4 { overflow-wrap: anywhere; }
+    #member .member-group .person .chip { max-width: 100%; overflow-wrap: anywhere; }
+    #member .member-group .person p.muted { color: #9fb2c1 !important; }
+    #member .member-group--combined .person {
+      background: linear-gradient(155deg, rgba(129,222,216,.065), rgba(255,255,255,.01));
+    }
+    #member .member-group--combined .person .member-role {
+      color: var(--accent) !important;
+    }
+    @media (min-width: 768px) {
+      #member .member-group--combined .people,
+      #member .member-group--undergrad .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #member .member-group--faculty .people { grid-template-columns: minmax(0, 1fr); }
+      #member .member-group--faculty .person { max-width: 520px; }
+    }
+    @media (min-width: 1280px) {
+      #member .member-top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      #member .member-group--combined { grid-column: span 2; }
+      #member .member-group--faculty .person { max-width: none; }
+      #member .member-group--undergrad .people { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      #member .member-group .person img { width: 110px; }
+    }
+
   </style>
 </head>
 
@@ -790,20 +844,19 @@
       </div>
     </section>
 
-    <!-- Research -->
+    <!-- Research Area -->
     <section id="research" class="section" data-animate="up">
       <div class="container" data-animate="up">
         <h2 style="font-size: 35px;">Research Areas</h2>
 
         <div class="research-grid">
 
-          <!-- 1. PPG-based Risk Detection -->
+          <!-- 1. WIFI CSI -->
           <article class="r-card" data-animate="up">
             <div class="txt">
-              <h3 class="title">PPG-based Threat Detection</h3>
+              <h3 class="title">Wi-Fi CSI Based Localization and Pose Estimation</h3>
               <p class="desc">
-                Develop an automatic detection system for risk signals arising from
-                emotional responses and transient physiological anomalies using low-cost sensors
+                Estimate indoor position and generate accurate pose using amplitude and phase in WiFi CSI signals for advanced localization.
               </p>
               <div class="chips">
                 <span class="chip">PPG Signals</span>
@@ -820,120 +873,44 @@
             </div>
           </article>
 
-          <!-- 3. Wi-Fi CSI  -->
+          <!-- 2. Radar -->
           <article class="r-card swap" data-animate="up">
             <div class="txt">
-              <h3 class="title">Wi-Fi CSI Based Localization and Pose Estimation</h3>
+              <h3 class="title">Radar-based 3D Human Reconstruction and Indoor Localization</h3>
               <p class="desc">
-                Estimate indoor position and generate accurate pose using amplitude and phase in WiFi CSI signals for advanced localization.
+                
               </p>
               <div class="chips">
-                <span class="chip">WiFi Signal</span>
-                <span class="chip">Multi-task Model</span>
-                <span class="chip">Localization</span>
+                <span class="chip">Radar</span>
+                <span class="chip">Computer Vision</span>
+                <span class="chip">Mesh Reconstruction</span>
               </div>
             </div>
             <div class="media">
-              <video src="research/csi1.MP4" style="object-fit: contain;" playsinline muted loop controls></video>
-              <img src="research/csi2.png" alt="csi" style="object-fit: contain;">            
-              <img src="research/csi3.jpg" alt="csi" style="object-fit: contain;">                        
+              <img src="research/radar1.png" alt="csi" style="object-fit: contain;">            
+              <video src="research/radar1.png" style="object-fit: contain;" playsinline muted loop controls></video>
             </div>
           </article>
 
-          <!-- 2. Geofencing-based Risk Detection -->
+          <!-- 3. Geophone -->
           <article class="r-card" data-animate="up">
             <div class="txt">
-              <h3 class="title">Geofencing-based Abnormal Path Detection</h3>
+              <h3 class="title">Geophone-based Indoor Localization</h3>
               <p class="desc">
-                Using GPS data, we model the daily movement patterns of protected individuals and detect abnormal paths through GPR-based prediction and comparison.
+                Detect footsteps and estimate indoor pedestrian positions by analyzing floor vibration signals using machine learning and deep learning
               </p>
               <div class="chips">
-                <span class="chip">GPS</span>
-                <span class="chip">GPR(Gaussian Process regression)</span>
-                <span class="chip">Localization</span>
+                <span class="chip">Floor Vibration</span>
+                <span class="chip">Signal Processing</span>
+                <span class="chip">Indoor Localization</span>
               </div>
             </div>
             <div class="media">
-              <img src="research/geo.png" alt="csi" style="object-fit: contain;">            
-              <img src="research/geo1.png" alt="csi" style="object-fit: contain;">
-              <img src="research/geo2.png" alt="csi" style="object-fit: contain;">
-              <img src="research/geo3.png" alt="csi" style="object-fit: contain;">
-              <img src="research/geo4.png" alt="csi" style="object-fit: contain;">
-              <img src="research/geo5.png" alt="csi" style="object-fit: contain;">
-              <img src="research/geo6.png" alt="csi" style="object-fit: contain;">
-              <img src="research/geo7.png" alt="csi" style="object-fit: contain;">
-              
+              <img src="research/geophone1.png" alt="csi" style="object-fit: contain;">
+              <video src="research/geophone3.mp4" style="object-fit: contain;" playsinline muted loop controls></video>            
+              <img src="research/geophone2.png" alt="csi" style="object-fit: contain;">
             </div>
           </article>
-
-          <!-- 4. LLM-driven Situation Reasoning -->
-          <article class="r-card swap" data-animate="up">
-            <div class="txt">
-              <h3 class="title">LLM-driven Situation Reasoning</h3>
-              <p class="desc">
-                Consolidates multimodal detections and history into operator-ready
-                summaries and searchable reports for rapid response.
-              </p>
-              <div class="chips">
-                <span class="chip">LLM</span>
-                <span class="chip">SQL</span>
-                <span class="chip">Situation Analysis</span>
-                <span class="chip">Database</span>
-
-              </div>
-            </div>
-            <div class="media">
-              <video src="research/llm3.mp4" style="object-fit: contain;" playsinline muted loop controls></video>
-              <img src="research/llm1.png" alt="csi" style="object-fit: contain;">                          
-              <img src="research/llm2.png" alt="csi" style="object-fit: contain;">            
-              <img src="research/llm4.png" alt="csi" style="object-fit: contain;">                       
-            </div>
-          </article>
-
-          <!-- 5. IMU-based Risk -->
-          <article class="r-card" data-animate="up">
-            <div class="txt">
-              <h3 class="title">IMU-based Risk Detection</h3>
-              <p class="desc">
-                Detects real-time physical risk by quantifying motion intensity and patterns
-                from wearable accelerometers, enabling severity estimation on device.
-              </p>
-              <div class="chips">
-                <span class="chip">Motion Sensing</span>
-                <span class="chip">Risk Detection</span>
-                <span class="chip">Wearable Devices</span>
-              </div>
-            </div>
-            <div class="media">
-              <img src="research/imu.png" alt="csi" style="object-fit: contain;">            
-            </div>
-          </article>
-
-          <!-- 5. Geophone 
-          <article class="r-card swap" data-animate="up">
-            <div class="txt">
-              <h3 class="title">LLM-driven Situation Reasoning</h3>
-              <p class="desc">
-                Consolidates multimodal detections and history into operator-ready
-                summaries and searchable reports for rapid response.
-              </p>
-              <div class="chips">
-                <span class="chip">LLM</span>
-                <span class="chip">SQL</span>
-                <span class="chip">Situation Analysis</span>
-                <span class="chip">Database</span>
-
-              </div>
-            </div>
-            <div class="media">
-              <video src="research/llm3.mp4" style="object-fit: contain;" playsinline muted loop controls></video>
-              <img src="research/llm1.png" alt="csi" style="object-fit: contain;">                          
-              <img src="research/llm2.png" alt="csi" style="object-fit: contain;">            
-              <img src="research/llm4.png" alt="csi" style="object-fit: contain;">                       
-            </div>
-          </article>
-        -->
-          
         </div>
       </div>
     </section>
@@ -1211,24 +1188,57 @@
 
         </div>
         
-        <div class="grid people" style="margin-top: 30px;" data-stagger>
-          <!-- UG 멤버 카드들 (생략 없이 유지) -->
-
-        
-
-          <div class="card person" data-animate="up" style="background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(11, 117, 216, 0.116));">
-            <div style="display:flex; gap:14px; margin-left: 7px;">
-              <img src="img/재현pf.jpg" alt="UG profile" width="100" height="125" />
-              <div>
-                <h4>Jaehyun Yoo</h4>
-                <p style="font-size:17px; color:#64b1da; margin-top:0; margin-bottom: 0; font-weight:600">Associate Professor</p>
-                <p class="muted" style="font-size: 15px; margin-top:10px; margin-bottom: 0; color:#6c8796">Indoor Localization · Machine Learning</p>
-                <div class="chip">jhyoo@sungshin.ac.kr</div>
+        <div class="member-top">
+          <section class="member-group member-group--faculty" aria-labelledby="member-faculty-title">
+            <h3 class="member-group-title" id="member-faculty-title">Principal Investigator</h3>
+            <div class="grid people" data-stagger>
+            <div class="card person" data-animate="up" style="background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(11, 117, 216, 0.116));">
+              <div style="display:flex; gap:14px; margin-left: 7px;">
+                <img src="img/재현pf.jpg" alt="UG profile" width="100" height="125" />
+                <div>
+                  <h4>Jaehyun Yoo</h4>
+                  <p style="font-size:17px; color:#64b1da; margin-top:0; margin-bottom: 0; font-weight:600">Associate Professor</p>
+                  <p class="muted" style="font-size: 15px; margin-top:10px; margin-bottom: 0; color:#6c8796">Indoor Localization · Machine Learning</p>
+                  <div class="chip">jhyoo@sungshin.ac.kr</div>
+                </div>
               </div>
             </div>
-          </div>
+            </div>
+          </section>
+          <section class="member-group member-group--combined" aria-labelledby="member-combined-title">
+            <h3 class="member-group-title" id="member-combined-title">Combined Bachelor's &amp; Master's Program</h3>
+            <div class="grid people" data-stagger>
+            <div class="card person" data-animate="up">
+              <div style="display:flex; gap:14px; margin-left: 7px;">
+                <img src="img/승연pf.png" alt="UG profile" width="100" height="125" />
+                <div>
+                  <h4>Seungyeon Kim</h4>
+                  <p class="member-role" style="font-size:17px; color:#64b1da; margin-top:0; margin-bottom: 0; font-weight:600">Combined Bachelor's and Master's Program</p>
+                  <p class="muted" style="font-size: 15px; margin-top:10px; margin-bottom: 0; color:#6c8796">· IMU-based Risk Detection</p>
+                  <p class="muted" style="display: flex; font-size: 15px; margin-top:0; margin-bottom: 0; color:#6c8796">· RADAR-based Image Reconstruction</p>
+                  <div class="chip">20231330@sungshin.ac.kr</div>
+                </div>
+              </div>
+            </div>
 
+            <div class="card person" data-animate="up">
+              <div style="display:flex; gap:14px; margin-left: 7px;">
+                <img src="img/해름pf.png" alt="UG profile" width="100" height="130" />
+                <div>
+                  <h4>Haereum Park</h4>
+                  <p class="member-role" style="font-size:17px; color:#64b1da; margin-top:0; margin-bottom: 0; font-weight:600">Combined Bachelor's and Master's Program</p>
+                  <p class="muted" style="font-size: 15px; margin-top:10px; margin-bottom: 0; color:#6c8796">LLM-driven Situation Reasoning</p>
+                  <div class="chip">20231367@sungshin.ac.kr</div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </section>
+        </div>
 
+        <section class="member-group member-group--undergrad" aria-labelledby="member-undergrad-title">
+          <h3 class="member-group-title" id="member-undergrad-title">Undergraduate Students</h3>
+          <div class="grid people" data-stagger>
           <!-- <div class="card person" data-animate="up">
             <div style="display:flex; gap:14px; margin-left: 7px;">
               <img src="img/하정pf.jpg" alt="UG profile" width="100" height="125" />
@@ -1266,19 +1276,8 @@
             </div>
           </div>
 
-                  
-          <div class="card person" data-animate="up">
-            <div style="display:flex; gap:14px; margin-left: 7px;">
-              <img src="img/승연pf.png" alt="UG profile" width="100" height="125" />
-              <div>
-                <h4>Seungyeon Kim</h4>
-                <p style="font-size:17px; color:#64b1da; margin-top:0; margin-bottom: 0; font-weight:600">Undergraduate Student</p>
-                <p class="muted" style="font-size: 15px; margin-top:10px; margin-bottom: 0; color:#6c8796">· IMU-based Risk Detection</p>
-                <p class="muted" style="display: flex; font-size: 15px; margin-top:0; margin-bottom: 0; color:#6c8796">· RADAR-based Image Reconstruction</p>
-                <div class="chip">20231330@sungshin.ac.kr</div>
-              </div>
-            </div>
-          </div>
+
+
 
           <div class="card person" data-animate="up">
             <div style="display:flex; gap:14px; margin-left: 7px;">
@@ -1300,7 +1299,7 @@
                 <p style="font-size:17px; color:#64b1da; margin-top:0; margin-bottom: 0; font-weight:600">Undergraduate Student</p>
                 <p class="muted" style="display: flex; font-size: 15px; margin-top:10px; margin-bottom: 0; color:#6c8796">WiFi CSI-based Image Reconstruction</p>
                 <p class="muted" style="display: flex; font-size: 15px; margin-top:0; margin-bottom: 0; color:#6c8796">· Geophone-based Gait Analysis & Indoor Localization</p>
-                
+
                 <p class="muted" style="font-size: 15px; margin-top:10px; margin-bottom: 0; color:#6c8796"></p>
                 <div class="chip">20241204@sungshin.ac.kr</div>
               </div>
@@ -1320,17 +1319,6 @@
             </div>
           </div>
 
-          <div class="card person" data-animate="up">
-            <div style="display:flex; gap:14px; margin-left: 7px;">
-              <img src="img/해름pf.png" alt="UG profile" width="100" height="130" />
-              <div>
-                <h4>Haereum Park</h4>
-                <p style="font-size:17px; color:#64b1da; margin-top:0; margin-bottom: 0; font-weight:600">Undergraduate Student</p>
-                <p class="muted" style="font-size: 15px; margin-top:10px; margin-bottom: 0; color:#6c8796">LLM-driven Situation Reasoning</p>
-                <div class="chip">20231367@sungshin.ac.kr</div>
-              </div>
-            </div>
-          </div>
 
           <div class="card person" data-animate="up">
             <div style="display:flex; gap:14px; margin-left: 7px;">
@@ -1355,9 +1343,8 @@
               </div>
             </div>
           </div>
-
-          
-        </div>
+          </div>
+        </section>
 
         <!-- ===== 구분선 + Alumni 섹션 ===== -->
         <div class="section-divider" aria-hidden="true">
@@ -1496,7 +1483,7 @@
           <div class="pub" style="margin-bottom: 14px;">
             <div class="meta">
               <span class="pub-tag conf" title="Domestic venue">Conference</span>
-              <span class="pub-tag best" title=" paper">Award</span>
+              <span class="pub-tag best" title=" paper">Best Paper</span>
             
               <span>2026 · Korea Computer Congress 2026 (KCC 2026)</span>
             </div>
@@ -1573,7 +1560,7 @@
           <div class="pub" style="margin-bottom: 14px;">
             <div class="meta">
               <span class="pub-tag conf" title="Domestic venue">Conference</span>
-              <span class="pub-tag best" title=" paper">Award</span>
+              <span class="pub-tag best" title=" paper">Best Paper</span>
 
               <span>2025 · KICS Autumn Conference</span>
             </div>
